@@ -2,7 +2,7 @@
 /* ------------------------------------------------------------------
    Contenu modifiable
 ------------------------------------------------------------------- */
-const WHATSAPP = '32465846607'; // numéro qui reçoit les réservations, sans + ni espaces
+const WHATSAPP = '32486866228'; // numéro qui reçoit les réservations, sans + ni espaces
 
 const SERVICES = [
   { nom: 'Branding', img: 'chocolats', pos: '70% 50%', texte: 'Direction artistique, univers visuel, cohérence. Nous construisons une image qui vous ressemble et qui se reconnaît.' },
@@ -123,6 +123,16 @@ const apercu = () => {
   const b = $('bulle');
   b.textContent = 'Bonjour Purple Lens 💜\nJe souhaite faire une réservation.\n';
   lignes().forEach(([k, v]) => { const s = document.createElement('strong'); s.textContent = k + ' : '; b.append('\n', s, v); });
+  guide();
+};
+// Guide au-dessus du bouton : ce qui manque, puis l'invitation à cliquer
+const guide = envoye => {
+  const manque = [!choix().length && 'la prestation', !val('nom') && 'votre nom', !$('flexible').checked && (!val('date') || val('date') < aujourdhui()) && 'la date',
+    !!val('email') && !$('email').checkValidity() && 'un e-mail valide'].filter(Boolean);
+  const liste = manque.length > 1 ? manque.slice(0, -1).join(', ') + ' et ' + manque.at(-1) : manque[0];
+  const texte = envoye ? 'WhatsApp est ouvert : appuyez sur Envoyer là-bas.' : manque.length ? `Encore à remplir : ${liste}.` : 'C’est prêt ! Cliquez ici pour envoyer.';
+  $('envoyer').closest('.apercu').classList.toggle('pret', !manque.length && !envoye);
+  if ($('guide-texte').textContent !== texte) $('guide-texte').textContent = texte;
 };
 const signale = (id, champ, faux) => { $(id).hidden = !faux; if (champ) champ.setAttribute('aria-invalid', faux); return faux; };
 const controles = {
@@ -145,7 +155,8 @@ form.addEventListener('submit', e => {
   const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`;
   const f = window.open(url, '_blank');
   if (f) f.opener = null; else location.href = url; // fenêtre bloquée : on ouvre WhatsApp ici
-  $('suite').textContent = 'WhatsApp est ouvert avec votre demande. Appuyez sur Envoyer pour la transmettre. Rien ne s’ouvre ? Copiez le message et envoyez-le au +32 465 84 66 07.';
+  guide(true);
+  $('suite').textContent = 'WhatsApp est ouvert avec votre demande. Appuyez sur Envoyer pour la transmettre. Rien ne s’ouvre ? Copiez le message et envoyez-le au +32\u00a0486\u00a086\u00a062\u00a028.';
 });
 $('copier').onclick = async () => {
   try { await navigator.clipboard.writeText(message()); $('copier').textContent = 'Message copié'; }
@@ -160,13 +171,30 @@ document.addEventListener('click', e => {
 });
 apercu();
 
+/* Titre d'accueil et devise du pied de page : mise au point, puis surlignage.
+   Le titre se joue une fois, quand l'objectif s'ouvre ; la devise à chaque arrivée à l'écran. */
+let lanceTitre = () => {};
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const titre = $('titre'), devise = $('devise');
+  titre.classList.add('anime');
+  devise.classList.add('anime');
+  const vueTitre = new IntersectionObserver(([v]) => {
+    if (v.isIntersecting) { titre.classList.add('joue'); vueTitre.disconnect(); }
+  });
+  lanceTitre = () => { lanceTitre = () => {}; vueTitre.observe(titre); };
+  new IntersectionObserver(([v]) => {
+    if (v.intersectionRatio >= .6) devise.classList.add('joue');
+    else if (!v.isIntersecting) devise.classList.remove('joue');
+  }, { threshold: [0, .6] }).observe(devise);
+}
+
 /* ------------------------------------------------------------------
    Ouverture : un diaphragme à 9 lames fait la mise au point sur le logo,
    puis s'ouvre en grand sur le site pendant que le logo rejoint l'en-tête.
 ------------------------------------------------------------------- */
 (() => {
   const racine = document.documentElement;
-  if (!racine.classList.contains('ouverture')) return;
+  if (!racine.classList.contains('ouverture')) return lanceTitre();
   const boite = $('loader'), toile = $('iris'), ctx = toile.getContext('2d');
   const marque = $('marque'), blanc = marque.querySelector('.m-blanc'), label = marque.querySelector('.m-label');
   const [pg, pd] = marque.querySelectorAll('.poignee');
@@ -179,7 +207,7 @@ apercu();
   const ajuste = () => { d = Math.min(devicePixelRatio || 1, 1.75); L = innerWidth; H = innerHeight; toile.width = L * d; toile.height = H * d; };
   const termine = () => {
     if (fini) return;
-    fini = true; racine.classList.remove('ouverture'); boite.remove(); removeEventListener('resize', ajuste);
+    fini = true; racine.classList.remove('ouverture'); boite.remove(); removeEventListener('resize', ajuste); lanceTitre();
   };
 
   function dessine(t) {
@@ -284,6 +312,7 @@ apercu();
     const t = (ms - debut) / 1000;
     if (t >= FIN) return termine();
     dessine(t); logo(t);
+    if (t >= SORTIE + .5) lanceTitre();     // l'objectif laisse voir le site
     requestAnimationFrame(image);
   };
   addEventListener('resize', ajuste);

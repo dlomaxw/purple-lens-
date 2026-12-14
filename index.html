@@ -21,7 +21,7 @@
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ouverture');
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Purple Lens","description":"Maison d’images : branding, photo, film, production et événements.","email":"purplelensmedia@gmail.com","telephone":"+32465846607","areaServed":["Belgique","Monde"],"sameAs":["https://www.instagram.com/purplelensmedia/","https://linktr.ee/purplelensmedia"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Purple Lens","description":"Maison d’images : branding, photo, film, production et événements.","email":"purplelensmedia@gmail.com","telephone":"+32493363261","areaServed":["Belgique","Monde"],"sameAs":["https://www.instagram.com/purplelensmedia/","https://linktr.ee/purplelensmedia"]}
 </script>
 </head>
 <body>
@@ -53,7 +53,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 
 <section class="hero" id="accueil">
   <div class="hero-texte">
-    <h1>Votre image mérite <span class="sel">plus qu’un contenu.</span></h1>
+    <h1 id="titre"><span class="mot">Votre</span> <span class="mot">image</span> <span class="mot">mérite</span> <span class="sel">plus qu’un contenu.<span class="trace" aria-hidden="true">plus qu’un contenu.</span></span></h1>
     <p>Purple Lens est une maison d’images. Branding, photo, film, production et événements, en Belgique et partout dans le monde.</p>
     <div class="actions">
       <a class="bouton" href="#reserver">Réserver un shooting</a>
@@ -114,7 +114,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 <section class="reserver" id="reserver">
   <div class="tete">
     <h2>Réservez votre shooting</h2>
-    <p>Remplissez les champs : votre demande s’écrit toute seule, puis s’envoie sur notre WhatsApp. Nous y répondons directement.</p>
+    <p>Remplissez les champs : votre demande s’écrit toute seule, puis s’envoie sur notre WhatsApp. Une question avant de réserver ? Appelez le <a class="tel" href="tel:+32493363261">+32 493 36 32 61</a>.</p>
   </div>
   <div class="resa">
     <form id="formulaire" novalidate>
@@ -155,7 +155,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
     <aside class="apercu" aria-label="Aperçu du message WhatsApp">
       <h3>Votre message</h3>
       <div class="bulle" id="bulle"></div>
-      <button class="bouton large" type="submit" form="formulaire">Envoyer sur WhatsApp</button>
+      <p class="guide" id="guide"><span id="guide-texte" role="status">Remplissez le formulaire, puis cliquez ici.</span><span class="fleche" aria-hidden="true">↓</span></p>
+      <button class="bouton large" id="envoyer" type="submit" form="formulaire">Envoyer sur WhatsApp</button>
       <p class="suite" id="suite" role="status">WhatsApp s’ouvre avec ce message déjà écrit. Il ne vous reste qu’à appuyer sur Envoyer. Rien n’est enregistré sur ce site.</p>
       <button class="lien" type="button" id="copier">Copier le message</button>
     </aside>
@@ -164,14 +165,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 </main>
 
 <footer>
-  <p class="devise">We are the <span class="sel">narrative.</span></p>
+  <p class="devise" id="devise"><span class="mot">We</span> <span class="mot">are</span> <span class="mot">the</span> <span class="sel">narrative.<span class="trace" aria-hidden="true">narrative.</span></span></p>
   <p class="devise-fr">Nous ne faisons pas que capturer l’histoire. Nous contribuons à la construire.</p>
   <div class="pied">
     <img src="assets/img/logo-label.webp" width="1694" height="351" alt="purple lens" loading="lazy">
-    <a href="https://wa.me/32465846607" target="_blank" rel="noopener">WhatsApp +32 465 84 66 07</a>
+    <a href="tel:+32493363261">Téléphone +32 493 36 32 61</a>
+    <a href="https://wa.me/32486866228" target="_blank" rel="noopener">WhatsApp +32 486 86 62 28</a>
     <a href="mailto:purplelensmedia@gmail.com">purplelensmedia@gmail.com</a>
     <a href="https://www.instagram.com/purplelensmedia/" target="_blank" rel="noopener">Instagram @purplelensmedia</a>
-    <span>Belgique et partout dans le monde</span>
+    <a href="mentions-legales.html">Mentions légales</a>
   </div>
 </footer>
 
