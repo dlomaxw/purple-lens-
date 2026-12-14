@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Purple Lens | Maison d’images en Belgique</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Purple Lens, maison d’images en Belgique et partout dans le monde : branding, photo, film, production et événements. Réservez votre shooting sur WhatsApp.">
+<meta name="theme-color" content="#160820">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:title" content="Purple Lens | Maison d’images">
+<meta property="og:description" content="Branding, photo, film, production et événements. Votre image mérite plus qu’un contenu.">
+<meta property="og:image" content="https://purple-lens.vercel.app/assets/img/partage.jpg">
+<link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/logo-blanc.webp" as="image">
+<link rel="preload" href="assets/img/logo-label.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script>
+/* L'ouverture ne s'affiche que si JavaScript fonctionne et si l'animation est acceptée. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ouverture');
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Purple Lens","description":"Maison d’images : branding, photo, film, production et événements.","email":"purplelensmedia@gmail.com","telephone":"+32465846607","areaServed":["Belgique","Monde"],"sameAs":["https://www.instagram.com/purplelensmedia/","https://linktr.ee/purplelensmedia"]}
+</script>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <canvas id="iris"></canvas>
+  <div class="marque" id="marque">
+    <img class="m-blanc" src="assets/img/logo-blanc.webp" alt="">
+    <span class="m-label"><img src="assets/img/logo-label.webp" alt=""></span>
+    <i class="poignee g"></i><i class="poignee d"></i>
+  </div>
+</div>
+
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+  <a class="logo" href="#accueil" aria-label="Purple Lens, accueil"><img id="logo-entete" src="assets/img/logo-label.webp" width="1694" height="351" alt="purple lens"></a>
+  <nav id="menu" aria-label="Navigation principale">
+    <a href="#services">Services</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#approche">Approche</a>
+    <a href="#journee">Une journée avec nous</a>
+  </nav>
+  <a class="bouton petit" href="#reserver">Réserver</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+</header>
+
+<main id="contenu">
+
+<section class="hero" id="accueil">
+  <div class="hero-texte">
+    <h1>Votre image mérite <span class="sel">plus qu’un contenu.</span></h1>
+    <p>Purple Lens est une maison d’images. Branding, photo, film, production et événements, en Belgique et partout dans le monde.</p>
+    <div class="actions">
+      <a class="bouton" href="#reserver">Réserver un shooting</a>
+      <a class="lien" href="#realisations">Voir les réalisations</a>
+    </div>
+  </div>
+  <div class="objectif" id="objectif">
+    <svg class="bague" viewBox="0 0 600 600" aria-hidden="true">
+      <defs><path id="tour" d="M300 300m-279 0a279 279 0 1 1 558 0a279 279 0 1 1-558 0"/></defs>
+      <circle cx="300" cy="300" r="298" class="b1"/>
+      <circle cx="300" cy="300" r="262" class="b2"/>
+      <g id="bague-texte"><text><textPath href="#tour" textLength="1735" lengthAdjust="spacing">purple lens · maison d’images · we are the narrative · belgique et partout dans le monde · </textPath></text></g>
+    </svg>
+    <video id="video-hero" src="assets/video/hero.mp4" poster="assets/img/hero-poster.webp" muted loop playsinline autoplay aria-label="Extraits du tournage réalisé pour Belgium Limousine"></video>
+    <span class="reflet"></span>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="tete">
+    <h2>Quatre métiers, une même histoire</h2>
+    <p>Choisissez une prestation ou combinez-les. Chaque bouton prépare votre demande de réservation.</p>
+  </div>
+  <div class="volets" id="volets"></div>
+</section>
+
+<section class="realisations" id="realisations">
+  <div class="tete">
+    <h2>Les univers que vous nous avez confiés</h2>
+    <p>Derrière chaque image, il y a d’abord une personne, une histoire, un projet.</p>
+  </div>
+  <div id="projets"></div>
+</section>
+
+<section class="approche" id="approche">
+  <div class="tete">
+    <h2>Trois choses à savoir sur <img class="logo-ligne" src="assets/img/logo-label.webp" width="1694" height="351" alt="purple lens"></h2>
+  </div>
+  <ol>
+    <li><b aria-hidden="true">1</b><div><h3>Votre histoire passe avant la caméra</h3>
+      <p>Avant de commencer à produire, nous prenons le temps de vous écouter, de comprendre votre univers et d’identifier ce qui vous différencie. Parce qu’une image forte commence toujours par <strong>une intention claire.</strong></p></div></li>
+    <li><b aria-hidden="true">2</b><div><h3>Les détails changent tout</h3>
+      <p>Lumière, cadrage, rythme, ambiance, direction visuelle… Rien n’est accessoire. Ce sont ces détails qui transforment un contenu simplement beau en une image <strong>forte, cohérente et mémorable.</strong></p></div></li>
+    <li><b aria-hidden="true">3</b><div><h3>L’expérience compte autant que le résultat</h3>
+      <p>Au-delà des images livrées, nous accordons autant d’importance à la manière dont vous vivez votre projet. Parce qu’une belle collaboration doit aussi être <strong>une belle expérience.</strong></p></div></li>
+  </ol>
+</section>
+
+<section class="journee" id="journee">
+  <div class="tete">
+    <h2>Une journée avec nous</h2>
+    <p>De 7 h, sur la route, à 16 h 30, avec le résultat : un shooting complet chez Grimod Traiteur, heure par heure.</p>
+    <div class="fleches"><button id="j-prec" aria-label="Moment précédent">←</button><button id="j-suiv" aria-label="Moment suivant">→</button></div>
+  </div>
+  <div class="pellicule" id="pellicule" tabindex="0" role="region" aria-label="Déroulé de la journée, défilement horizontal"></div>
+</section>
+
+<section class="reserver" id="reserver">
+  <div class="tete">
+    <h2>Réservez votre shooting</h2>
+    <p>Remplissez les champs : votre demande s’écrit toute seule, puis s’envoie sur notre WhatsApp. Nous y répondons directement.</p>
+  </div>
+  <div class="resa">
+    <form id="formulaire" novalidate>
+      <fieldset id="f-prestations">
+        <legend>Que souhaitez-vous réserver ?</legend>
+        <div class="puces" id="puces"></div>
+        <p class="erreur" id="e-prestation" hidden>Choisissez au moins une prestation.</p>
+      </fieldset>
+      <div class="duo">
+        <label for="nom">Votre nom
+          <input id="nom" name="nom" autocomplete="name" required aria-describedby="e-nom">
+          <span class="erreur" id="e-nom" hidden>Indiquez votre nom.</span></label>
+        <label for="entreprise"><span>Entreprise ou marque <em>(facultatif)</em></span>
+          <input id="entreprise" name="entreprise" autocomplete="organization"></label>
+      </div>
+      <div class="duo">
+        <label for="date">Date souhaitée
+          <input id="date" name="date" type="date" aria-describedby="e-date">
+          <span class="erreur" id="e-date" hidden>Choisissez une date à venir, ou cochez « date flexible ».</span></label>
+        <label for="moment">Moment de la journée
+          <select id="moment" name="moment">
+            <option>À définir ensemble</option><option>Matin</option><option>Après-midi</option><option>Soirée</option><option>Journée entière</option>
+          </select></label>
+      </div>
+      <label class="case" for="flexible"><input type="checkbox" id="flexible" name="flexible"> Ma date est flexible</label>
+      <div class="duo">
+        <label for="lieu"><span>Lieu <em>(facultatif)</em></span>
+          <input id="lieu" name="lieu" placeholder="Ville, adresse ou pays"></label>
+        <label for="budget"><span>Budget <em>(facultatif)</em></span>
+          <input id="budget" name="budget" placeholder="Montant ou fourchette"></label>
+      </div>
+      <label for="email"><span>E-mail <em>(facultatif)</em></span>
+        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email">
+        <span class="erreur" id="e-email" hidden>Vérifiez l’adresse e-mail.</span></label>
+      <label for="projet"><span>Parlez-nous de votre projet <em>(facultatif)</em></span>
+        <textarea id="projet" name="projet" rows="4" maxlength="900" placeholder="Votre histoire, l’ambiance recherchée, le nombre d’images ou de vidéos…"></textarea></label>
+    </form>
+    <aside class="apercu" aria-label="Aperçu du message WhatsApp">
+      <h3>Votre message</h3>
+      <div class="bulle" id="bulle"></div>
+      <button class="bouton large" type="submit" form="formulaire">Envoyer sur WhatsApp</button>
+      <p class="suite" id="suite" role="status">WhatsApp s’ouvre avec ce message déjà écrit. Il ne vous reste qu’à appuyer sur Envoyer. Rien n’est enregistré sur ce site.</p>
+      <button class="lien" type="button" id="copier">Copier le message</button>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="devise">We are the <span class="sel">narrative.</span></p>
+  <p class="devise-fr">Nous ne faisons pas que capturer l’histoire. Nous contribuons à la construire.</p>
+  <div class="pied">
+    <img src="assets/img/logo-label.webp" width="1694" height="351" alt="purple lens" loading="lazy">
+    <a href="https://wa.me/32465846607" target="_blank" rel="noopener">WhatsApp +32 465 84 66 07</a>
+    <a href="mailto:purplelensmedia@gmail.com">purplelensmedia@gmail.com</a>
+    <a href="https://www.instagram.com/purplelensmedia/" target="_blank" rel="noopener">Instagram @purplelensmedia</a>
+    <span>Belgique et partout dans le monde</span>
+  </div>
+</footer>
+
+<dialog id="visionneuse" aria-label="Image agrandie">
+  <img id="v-img" alt="">
+  <p id="v-texte"></p>
+  <button id="v-prec" aria-label="Image précédente">←</button>
+  <button id="v-suiv" aria-label="Image suivante">→</button>
+  <button id="v-fermer" aria-label="Fermer">×</button>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
